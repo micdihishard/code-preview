@@ -4,140 +4,182 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CodeSandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0d0d0f;--surface:#141418;--border:#222228;--text:#c8c8cc;--text-muted:#6b6b76;--accent:#6366f1;--accent-hover:#818cf8;--radius:12px;--radius-sm:8px;--font:'SF Mono','Fira Code','Cascadia Code',monospace}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.container{width:98vw;height:96vh;display:flex;flex-direction:column;gap:8px}
-.toolbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);flex-shrink:0}
-.toolbar .logo{font-weight:700;font-size:15px;letter-spacing:-.3px;background:linear-gradient(135deg,#6366f1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:12px}
-.toolbar .spacer{flex:1}
-.toolbar button{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
-.toolbar button:hover{background:var(--border);border-color:#333}
-.toolbar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.toolbar button.primary:hover{background:var(--accent-hover)}
-.editor-wrap{display:flex;gap:8px;flex:1;min-height:0}
-.editor-panel{flex:1;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
-.tabs{display:flex;gap:2px;padding:8px 8px 0;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
-.tab{padding:8px 16px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text-muted);border-radius:var(--radius-sm) var(--radius-sm) 0 0;transition:all .15s;border-bottom:2px solid transparent}
-.tab:hover{color:var(--text);background:var(--bg)}
-.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--bg)}
-.editor-content{flex:1;min-height:0}
-.editor-content textarea{width:100%;height:100%;border:none;resize:none;outline:none;background:var(--bg);color:var(--text);padding:16px;font-family:var(--font);font-size:13px;line-height:1.6;tab-size:2}
-.editor-content textarea::placeholder{color:var(--text-muted)}
-.preview-panel{flex:1;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
-.preview-header{display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);flex-shrink:0;font-size:12px;font-weight:500;color:var(--text-muted);gap:6px}
-.preview-header .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.preview-header .dot.r{background:#ef4444}
-.preview-header .dot.y{background:#eab308}
-.preview-header .dot.g{background:#22c55e}
-.preview-header span{flex:1}
-.preview-header button{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:2px 6px;border-radius:4px;font-size:13px;transition:all .15s}
-.preview-header button:hover{color:var(--text);background:var(--bg)}
+:root{--bg:#0a0a0c;--surface:#121216;--elevated:#18181d;--border:#1e1e24;--border-light:#2a2a32;--text:#e4e4e7;--text-dim:#6b6b7a;--text-muted:#8b8b9a;--accent:#6366f1;--accent-glow:rgba(99,102,241,0.15);--accent-gradient:linear-gradient(135deg,#6366f1,#a78bfa);--red:#ef4444;--yellow:#eab308;--green:#22c55e;--radius:10px;--radius-sm:6px;--radius-xs:4px;--font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono','Fira Code',monospace;--shadow:0 2px 20px rgba(0,0,0,0.4)}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:12px}
+.app{width:100%;max-width:1600px;height:100%;display:flex;flex-direction:column;gap:8px}
+/* ── Toolbar ── */
+.toolbar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.4px;margin-right:8px}
+.logo-icon{width:22px;height:22px;background:var(--accent-gradient);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;font-family:var(--font);cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text-dim);transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--border);color:var(--text);border-color:var(--border-light)}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#5558e6;border-color:#5558e6;color:#fff}
+.btn-primary svg{color:#fff}
+/* ── Main ── */
+.main{display:flex;gap:8px;flex:1;min-height:0}
+.editor-panel{flex:1.3;display:flex;flex-direction:column;gap:6px;min-width:0}
+.editor-section{flex:1;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;min-height:0}
+.editor-head{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.editor-head .lang{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-dim)}
+.editor-head .badge{font-size:10px;color:var(--text-dim);background:var(--bg);padding:1px 7px;border-radius:99px;font-weight:500}
+.editor-body{flex:1;min-height:0;position:relative}
+.editor-body textarea{width:100%;height:100%;border:none;resize:none;outline:none;background:var(--bg);color:var(--text);padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.65;tab-size:2;position:absolute;top:0;left:0}
+.editor-body textarea::placeholder{color:var(--text-dim)}
+.editor-body textarea:focus{background:#0b0b0f}
+/* ── Preview ── */
+.preview-panel{flex:1;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;min-width:0}
+.preview-head{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.preview-dots{display:flex;gap:6px;margin-right:6px}
+.preview-dots span{width:10px;height:10px;border-radius:50%;transition:opacity .2s}
+.preview-dots .r{background:var(--red)}.preview-dots .y{background:var(--yellow)}.preview-dots .g{background:var(--green)}
+.preview-title{font-size:12px;font-weight:500;color:var(--text-dim)}
+.preview-head .spacer{flex:1}
+.preview-head .btn{background:transparent;border:none;padding:4px 6px}
+.preview-head .btn:hover{background:var(--bg)}
 .preview-frame{flex:1;background:#fff;position:relative;min-height:0}
 .preview-frame iframe{width:100%;height:100%;border:none;display:block}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:100}
+/* ── Toast ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--elevated);border:1px solid var(--border);padding:8px 18px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;color:var(--text);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:768px){.editor-wrap{flex-direction:column}}
+/* ── Responsive ── */
+@media(max-width:900px){.main{flex-direction:column}.editor-panel{flex:none}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="app">
   <div class="toolbar">
-    <div class="logo">✦ CodeSandbox</div>
-    <button onclick="clearAll()" title="Clear all">✕ Clear</button>
-    <button onclick="copyCode()" title="Copy code">📋 Copy</button>
+    <div class="logo"><span class="logo-icon">✦</span>CodeSandbox</div>
     <div class="spacer"></div>
-    <button class="primary" onclick="runPreview()">▶ Run</button>
-    <button class="primary" onclick="fullscreenPreview()">⛶ Fullscreen</button>
+    <button class="btn" onclick="clearAll()" title="Clear all editors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+      Clear
+    </button>
+    <button class="btn" onclick="copyCode()" title="Copy active code">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+    <button class="btn btn-primary" onclick="runPreview()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Run
+    </button>
+    <button class="btn btn-primary" onclick="fullscreenPreview()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+      Fullscreen
+    </button>
   </div>
-  <div class="editor-wrap">
+
+  <div class="main">
     <div class="editor-panel">
-      <div class="tabs">
-        <button class="tab active" data-tab="html">HTML</button>
-        <button class="tab" data-tab="css">CSS</button>
-        <button class="tab" data-tab="js">JS</button>
+      <div class="editor-section">
+        <div class="editor-head"><span class="lang">HTML</span><span class="badge">.html</span></div>
+        <div class="editor-body"><textarea id="htmlInput" placeholder="<div>Hello World</div>" spellcheck="false"></textarea></div>
       </div>
-      <div class="editor-content">
-        <textarea id="htmlInput" placeholder="<!-- HTML here -->" spellcheck="false"></textarea>
-        <textarea id="cssInput" placeholder="/* CSS here */" spellcheck="false" style="display:none"></textarea>
-        <textarea id="jsInput" placeholder="// JavaScript here" spellcheck="false" style="display:none"></textarea>
+      <div class="editor-section">
+        <div class="editor-head"><span class="lang">CSS</span><span class="badge">.css</span></div>
+        <div class="editor-body"><textarea id="cssInput" placeholder="body { background: #000; }" spellcheck="false"></textarea></div>
+      </div>
+      <div class="editor-section">
+        <div class="editor-head"><span class="lang">JavaScript</span><span class="badge">.js</span></div>
+        <div class="editor-body"><textarea id="jsInput" placeholder="console.log('hello');" spellcheck="false"></textarea></div>
       </div>
     </div>
+
     <div class="preview-panel">
-      <div class="preview-header">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span>Preview</span>
-        <button onclick="fullscreenPreview()" title="Fullscreen">⛶</button>
-        <button onclick="runPreview()" title="Refresh">↻</button>
+      <div class="preview-head">
+        <div class="preview-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+        <span class="preview-title">Preview</span>
+        <div class="spacer"></div>
+        <button class="btn" onclick="fullscreenPreview()" title="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+        </button>
+        <button class="btn" onclick="runPreview()" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        </button>
       </div>
       <div class="preview-frame">
-        <iframe id="preview" sandbox="allow-scripts allow-modals"></iframe>
+        <iframe id="preview" sandbox="allow-scripts allow-modals allow-same-origin" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 </div>
-<div id="toast" class="toast"></div>
-<script>
-const htmlInput=document.getElementById('htmlInput');
-const cssInput=document.getElementById('cssInput');
-const jsInput=document.getElementById('jsInput');
-const preview=document.getElementById('preview');
-const toast=document.getElementById('toast');
 
-document.querySelectorAll('.tab').forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    document.querySelectorAll('.editor-content textarea').forEach(t=>t.style.display='none');
-    document.getElementById(tab.dataset.tab+'Input').style.display='';
-  });
-});
+<div id="toast" class="toast"></div>
+
+<script>
+const $=(id)=>document.getElementById(id);
+const htmlIn=$('htmlInput'),cssIn=$('cssInput'),jsIn=$('jsInput');
+const preview=$('preview'),toast=$('toast');
+
+function isFullDoc(html){
+  const t=html.trim().toLowerCase();
+  return t.startsWith('<!doctype')||t.startsWith('<html');
+}
 
 function runPreview(){
-  const html=htmlInput.value;
-  const css=cssInput.value;
-  const js=jsInput.value;
-  const doc=preview.contentDocument||preview.contentWindow.document;
-  doc.open();
-  doc.write(`<!DOCTYPE html><html><head><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`);
-  doc.close();
+  const raw=htmlIn.value;
+  let full;
+  if(isFullDoc(raw)){
+    full=raw;
+  }else{
+    full=`<!DOCTYPE html><html><head><style>${cssIn.value}</style></head><body>${raw}<script>${jsIn.value}<\/script></body></html>`;
+  }
+  try{
+    const doc=preview.contentDocument||preview.contentWindow.document;
+    doc.open();
+    doc.write(full);
+    doc.close();
+  }catch(e){showToast('Preview error')}
 }
 
 function clearAll(){
-  if(!confirm('Clear all code?'))return;
-  htmlInput.value='';cssInput.value='';jsInput.value='';runPreview();
+  if(!confirm('Clear all editors?'))return;
+  htmlIn.value='';cssIn.value='';jsIn.value='';runPreview();
   showToast('Cleared');
 }
 
 function copyCode(){
-  const active=document.querySelector('.tab.active');
-  const id=active.dataset.tab+'Input';
-  const code=document.getElementById(id).value;
-  if(!code){showToast('No code to copy');return}
-  navigator.clipboard.writeText(code).then(()=>showToast('Copied '+active.textContent+'!'));
+  const areas=[htmlIn,cssIn,jsIn];
+  const labels=['HTML','CSS','JS'];
+  let found=false;
+  for(let i=0;i<areas.length;i++){
+    if(areas[i].value.trim()){
+      navigator.clipboard.writeText(areas[i].value)
+        .then(()=>showToast('Copied '+labels[i]));
+      found=true;break;
+    }
+  }
+  if(!found)showToast('No code to copy');
 }
 
 function fullscreenPreview(){
-  const iframe=preview;
-  if(iframe.requestFullscreen)iframe.requestFullscreen();
-  else if(iframe.webkitRequestFullscreen)iframe.webkitRequestFullscreen();
+  const f=preview;
+  if(f.requestFullscreen)f.requestFullscreen();
+  else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen();
+  else if(f.msRequestFullscreen)f.msRequestFullscreen();
 }
 
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000)}
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),2000)}
 
 // Auto-run on load
 runPreview();
 
-// Auto-run on input (debounced)
+// Debounced auto-run
 let timer;
-[htmlInput,cssInput,jsInput].forEach(inp=>{
-  inp.addEventListener('input',()=>{
-    clearTimeout(timer);timer=setTimeout(runPreview,500);
+[htmlIn,cssIn,jsIn].forEach(el=>{
+  el.addEventListener('input',()=>{
+    clearTimeout(timer);timer=setTimeout(runPreview,600);
   });
 });
 
-// Keyboard shortcut
+// Ctrl/Cmd+Enter to run
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPreview()}
 });
